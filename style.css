@@ -1,0 +1,230 @@
+:root {
+  --negro: #0b0d10;
+  --gris: #151a20;
+  --gris2: #1d242c;
+  --acento: #f5a623;
+  --texto: #f2f2f2;
+  --suave: #98a1ab;
+  --verde: #2ecc71;
+  --rojo: #e74c3c;
+  --azul: #4cc3ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--negro);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+/* Barra superior */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem 1.5rem;
+  background: rgba(11,13,16,0.93);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #222a33;
+}
+.logo { color: var(--texto); font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+.logo span { color: var(--acento); }
+nav a { color: var(--texto); text-decoration: none; margin-left: 1.2rem; font-size: 0.95rem; }
+nav a:hover { color: var(--acento); }
+.menu-btn { display: none; background: none; border: none; color: var(--texto); font-size: 1.6rem; cursor: pointer; }
+
+/* Portada */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 6rem 1rem 3rem;
+  background: radial-gradient(circle at 50% 25%, #2a2412 0%, var(--negro) 65%);
+}
+.escudo {
+  width: 110px; height: 110px; border-radius: 50%;
+  background: #000; border: 3px solid #fff;
+  display: grid; place-items: center; font-size: 3.2rem;
+  margin: 0 auto 1rem; object-fit: cover;
+}
+.tag { color: var(--acento); letter-spacing: 2px; text-transform: uppercase; font-size: 0.78rem; }
+.hero h1 { font-size: clamp(3rem, 12vw, 6.5rem); line-height: 1; margin: 0.4rem 0; letter-spacing: 3px; }
+.hero h1 span { color: var(--acento); }
+.liga { color: var(--suave); margin-bottom: 1.2rem; }
+
+.badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.8rem; }
+.badge {
+  background: var(--gris); border: 1px solid #28313b; border-radius: 999px;
+  padding: 0.35rem 1rem; font-size: 0.9rem;
+}
+.badge b { color: var(--acento); }
+
+.countdown-box {
+  background: var(--gris); border: 1px solid #28313b; border-radius: 14px;
+  padding: 1.2rem 1.5rem; margin: 0 auto 1.8rem; max-width: 440px;
+}
+.countdown { display: flex; justify-content: center; gap: 1rem; margin: 0.8rem 0; }
+.countdown div { display: flex; flex-direction: column; min-width: 56px; }
+.countdown b { font-size: 2rem; color: var(--acento); }
+.countdown span { font-size: 0.75rem; color: var(--suave); }
+
+.btn {
+  display: inline-block; background: var(--acento); color: #111; font-weight: 700;
+  padding: 0.7rem 1.4rem; border: none; border-radius: 8px;
+  text-decoration: none; cursor: pointer; font-size: 1rem;
+}
+.btn:hover { filter: brightness(1.1); }
+
+/* Secciones */
+main { max-width: 1000px; margin: 0 auto; padding: 0 1rem; }
+section { padding: 4rem 0 1rem; }
+h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+h2::after { content: ""; display: block; width: 60px; height: 4px; background: var(--acento); margin-top: 0.4rem; border-radius: 2px; }
+h3 { margin-bottom: 0.6rem; }
+.small { color: var(--suave); font-size: 0.85rem; margin-top: 0.8rem; }
+small { color: var(--suave); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+/* Estadísticas */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 0.7rem; }
+.stat { background: var(--gris); border-radius: 12px; padding: 1rem 0.5rem; text-align: center; }
+.stat b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.stat span { color: var(--suave); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+.stat.v b { color: var(--verde); }
+.stat.d b { color: var(--rojo); }
+.stat.p b { color: var(--acento); }
+
+/* Estadísticas de jugadores */
+.estadisticas-filtros { margin-bottom: 1rem; }
+.stats-jugadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.stat-jugador {
+  background: var(--gris);
+  border: 1px solid #28313b;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+.stat-jugador b {
+  display: block;
+  color: var(--acento);
+  font-size: 1.8rem;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+.stat-jugador span {
+  color: var(--suave);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.tabla-estadisticas { min-width: 620px; }
+.tabla-estadisticas td strong { color: var(--acento); }
+.nombre-estadistica { font-weight: 700; }
+.nombre-estadistica small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+}
+
+/* Listas de partidos */
+.lista { list-style: none; display: grid; gap: 0.7rem; }
+.lista li {
+  background: var(--gris); padding: 0.9rem 1rem; border-radius: 10px;
+  border-left: 4px solid var(--acento); display: grid; gap: 0.1rem;
+}
+.lista li.gana { border-left-color: var(--verde); }
+.lista li.pierde { border-left-color: var(--rojo); }
+.lista li.empata { border-left-color: var(--suave); }
+.lista li.aplazado { border-left-color: #ff5a1f; opacity: 0.9; }
+.lista li.vacio { border-left-color: #333; color: var(--suave); }
+.pumas { color: var(--acento); font-weight: 700; }
+.pill {
+  display: inline-block; background: #ff5a1f; color: #fff; font-size: 0.68rem; font-weight: 700;
+  padding: 0.1rem 0.5rem; border-radius: 4px; margin-left: 0.4rem; vertical-align: middle;
+}
+
+/* Tabla */
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--gris); border-radius: 10px; overflow: hidden; }
+th, td { padding: 0.7rem 0.6rem; text-align: center; }
+th { background: var(--gris2); color: var(--suave); font-size: 0.8rem; text-transform: uppercase; }
+td:nth-child(3), th:nth-child(3) { text-align: left; white-space: nowrap; }
+tbody tr { border-top: 1px solid #222a33; }
+tr.nosotros { background: rgba(245,166,35,0.16); }
+tr.nosotros td:nth-child(3) { color: var(--acento); font-weight: 700; }
+td.zona { padding: 0; width: 6px; }
+td.zona.prim { background: #f5d90a; }
+td.zona.seg { background: var(--azul); }
+.leyenda { display: flex; gap: 1.2rem; margin-top: 0.8rem; font-size: 0.85rem; color: var(--suave); }
+.leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.4rem; }
+
+/* Tarjetas */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.card { background: var(--gris); padding: 1.2rem; border-radius: 12px; }
+.card p { color: var(--suave); }
+.jugador { text-align: center; }
+.dorsal { font-size: 3rem; font-weight: 900; color: var(--acento); line-height: 1; margin-bottom: 0.4rem; }
+.jugador h3 { font-size: 1rem; }
+.jugador .mini { font-size: 0.8rem; margin-top: 0.4rem; color: var(--suave); }
+
+.rival .pos { font-size: 0.8rem; color: var(--suave); }
+.rival h3 { margin: 0.2rem 0 0.5rem; }
+.rival .duelo { font-size: 0.88rem; color: var(--texto); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+.chip {
+  background: var(--gris); color: var(--texto); border: 1px solid #2d3742;
+  padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer;
+}
+.chip.activo { background: var(--acento); color: #111; border-color: var(--acento); font-weight: 700; }
+
+/* Galería */
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.8rem; }
+.galeria img, .foto-vacia { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.foto-vacia { background: var(--gris); display: grid; place-items: center; font-size: 2rem; border: 1px dashed #333; }
+
+/* Jugadas */
+.jugada { overflow: hidden; }
+.jugada-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #080a0c;
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+}
+.jugada-tipo {
+  display: inline-block;
+  color: var(--acento);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.2rem;
+}
+.jugada h3 { margin-bottom: 0.2rem; }
+.jugada p { font-size: 0.85rem; }
+
+footer { text-align: center; padding: 3rem 1rem 2rem; color: var(--suave); margin-top: 3rem; border-top: 1px solid #1c232b; }
+footer a { color: var(--acento); }
+
+/* Móvil */
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--negro); flex-direction: column; padding: 1rem 1.5rem;
+    border-bottom: 1px solid #222a33;
+  }
+  nav.abierto { display: flex; }
+  nav a { margin: 0.5rem 0; }
+  .grid-2 { grid-template-columns: 1fr; }
+}

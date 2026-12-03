@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pumas FC · F7 Martes-Jueves Cuatre Carreres</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#inicio" class="logo">🐆 Pumas <span>FC</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <nav id="menu">
+      <a href="#partidos">Partidos</a>
+      <a href="#clasificacion">Clasificación</a>
+      <a href="#plantilla">Plantilla</a>
+      <a href="#estadisticas-jugadores">Estad. jugadores</a>
+      <a href="#rivales">Rivales</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#jugadas">Jugadas</a>
+      <a href="#galeria">Galería</a>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <img class="escudo" id="escudo" src="img/escudo.jpeg" alt="Escudo de Pumas FC">
+      <p class="tag" id="nombreLiga"></p>
+      <h1>PUMAS <span>FC</span></h1>
+      <p class="liga">Valencia · Fútbol 7</p>
+
+      <div class="badges" id="badges"></div>
+
+      <div class="countdown-box">
+        <p>Próximo partido</p>
+        <h3 id="rivalProximo">—</h3>
+        <div id="countdown" class="countdown"></div>
+        <p id="infoProximo" class="small"></p>
+      </div>
+      <a href="#partidos" class="btn">Ver calendario</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="estadisticas">
+      <h2>Estadísticas</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section id="partidos">
+      <h2>Partidos</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Próximos partidos</h3>
+          <ul id="listaCalendario" class="lista"></ul>
+        </div>
+        <div>
+          <h3>Resultados</h3>
+          <ul id="listaResultados" class="lista"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="clasificacion">
+      <h2>Clasificación</h2>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>#</th><th>Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th></tr>
+          </thead>
+          <tbody id="tablaClasificacion"></tbody>
+        </table>
+      </div>
+      <div class="leyenda">
+        <span><i style="background:#f5d90a"></i>Primera Div.</span>
+        <span><i style="background:var(--azul)"></i>Segunda Div.</span>
+      </div>
+    </section>
+
+    <section id="plantilla">
+      <h2>Plantilla</h2>
+      <div class="filtros" id="filtros"></div>
+      <div id="jugadores" class="cards"></div>
+    </section>
+
+    <section id="estadisticas-jugadores">
+      <h2>Estadísticas de jugadores</h2>
+      <div class="filtros estadisticas-filtros" id="filtrosEstadisticas">
+        <button class="chip activo" data-estadisticas="todos">Todos los jugadores</button>
+        <button class="chip" data-estadisticas="porteros">Porteros</button>
+      </div>
+      <div id="resumenJugadores" class="stats-jugadores"></div>
+      <div class="tabla-wrap">
+        <table class="tabla-estadisticas">
+          <thead id="cabeceraEstadisticas"></thead>
+          <tbody id="tablaEstadisticasJugadores"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rivales">
+      <h2>Rivales</h2>
+      <div id="listaRivales" class="cards"></div>
+    </section>
+
+    <section id="noticias">
+      <h2>Noticias</h2>
+      <div id="listaNoticias" class="cards"></div>
+    </section>
+
+    <section id="jugadas">
+      <h2>Jugadas destacadas</h2>
+      <div id="jugadasGrid" class="cards"></div>
+    </section>
+
+    <section id="galeria">
+      <h2>Galería</h2>
+      <div id="galeriaGrid" class="galeria"></div>
+      <p class="small">Cuando tengas fotos, pon sus nombres en la lista «galeria» de datos.js.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Pumas FC · F7 Martes-Jueves Cuatre Carreres</p>
+    <p class="small">Datos tomados de <a id="enlaceLiga" target="_blank" rel="noopener">la plataforma oficial de la liga</a>.</p>
+  </footer>
+
+  <script src="datos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
