@@ -69,8 +69,6 @@ const DATOS = {
 
   // Rutas de fotos dentro de la carpeta "img".
   galeria: [
-    "img/WhatsApp Image 2026-12-03 at 22.17.25.jpeg",
-    "img/WhatsApp Image 2026-12-03 at 22.17.25.jpeg",
-    "img/WhatsApp Image 2026-12-03 at 22.17.25.jpeg",
+    
   ]
 };
